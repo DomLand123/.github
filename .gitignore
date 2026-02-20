@@ -1,0 +1,9 @@
+.env*
+*.pem
+*.key
+client_secret*
+credentials*
+token*
+*.p12
+*.pfx
+.DS_Store

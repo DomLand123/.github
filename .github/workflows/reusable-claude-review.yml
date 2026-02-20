@@ -1,0 +1,34 @@
+name: Reusable — Claude Code Review
+
+on:
+  workflow_call:
+    inputs:
+      claude-args:
+        description: 'Additional CLI arguments for claude-code'
+        type: string
+        default: ''
+      review-prompt:
+        description: 'Review prompt passed to claude-code-action'
+        type: string
+        required: true
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN:
+        required: true
+
+jobs:
+  claude-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Code Review
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: ${{ inputs.review-prompt }}
+          claude_args: ${{ inputs.claude-args }}
